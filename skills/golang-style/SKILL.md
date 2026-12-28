@@ -14,7 +14,7 @@ metadata:
 
 # Golang Style
 
-Write Go the way the house codebase already writes it: stdlib-first, compact, explicit, anti-magic. The house codebase is thismoon, the repo this skill ships from. "This codebase" and "this repo" in this skill and its references mean thismoon, even when the task is in another Go repo. This skill carries the house template (the `cmd/` + `internal/` layout, cobra CLIs, `net/http` servers, file-backed stores, `fmt.Errorf("%w")` errors, hermetic table tests) plus the idioms that keep it consistent. It reinforces what the code does well and tightens the few places it drifts.
+Write Go the way the house codebase already writes it: stdlib-first, compact, explicit, anti-magic. The house codebase is [thismoon](https://github.com/mad01/thismoon), a Go monorepo of local tools and services. "This codebase" and "the repo" in this skill and its references mean thismoon, not the repo this skill ships from and not the repo the task is in. A path such as `present/internal/store/store.go` sits under `services/` or `tools/` in thismoon. A tool that moved out keeps the same path in its own repo, `github.com/mad01/<tool>`. This skill carries the house template (the `cmd/` + `internal/` layout, cobra CLIs, `net/http` servers, file-backed stores, `fmt.Errorf("%w")` errors, hermetic table tests) plus the idioms that keep it consistent. It reinforces what the code does well and tightens the few places it drifts.
 
 **Split with `golang-pro`:** `golang-pro` owns concurrent systems (goroutine patterns, channel pipelines, deep generics, pprof, gRPC, microservices). This skill owns *how code is structured and written*: naming, formatting, function and package design, error handling, safety, and the repo's HTTP/CLI/store/MCP patterns. When a task is "build a concurrent worker pool", use `golang-pro`. When it is "is this package laid out right, are the errors wrapped, is this function shaped well", use this skill.
 
@@ -81,7 +81,7 @@ Load the file that matches the task.
 
 **Writing:** scaffold the layout (`structure.md`) → name things (`naming.md`) → shape functions and constructors (`functions.md`) → wire the surface (`http.md` / `cli.md` / `store.md` / `mcp.md`) → handle errors (`errors.md`). Then cover the safety checklist (`safety.md`) and language-level idioms (`language.md`) → add hermetic tests (`testing.md`) → format and lint (`formatting.md`).
 
-**Reviewing:** read the diff against the checklist below; cite the specific house pattern the code should match, with a file path from this repo as the example.
+**Reviewing:** read the diff against the checklist below; cite the specific house pattern the code should match, with a file path from thismoon as the example.
 
 ## Review checklist: definition of done
 

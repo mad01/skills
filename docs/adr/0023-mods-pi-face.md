@@ -56,5 +56,5 @@ permission gate announces each belt denial as `belt:deny` for that reason.
   `test/pi.test.mjs` files driven by a fake `pi` object, and the manifest
   check parses `mods/package.json` with the other manifests.
 - Codex still loads no mod; anything it needs stays a skill.
-- Loading is machine-private as before (ADR-0006): which faces a machine
+- Loading is machine-private as before (thismoon ADR-0006): which faces a machine
   enables is the consuming repo's settings, never this repo's.

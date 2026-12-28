@@ -1,10 +1,10 @@
 # Package & project layout
 
-How tools in this repo are laid out, and how to organize a file. Backed by [Effective Go](https://go.dev/doc/effective_go), [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), [Organizing a Go module](https://go.dev/doc/modules/layout), and the [Google Go Style Guide](https://google.github.io/styleguide/go/best-practices).
+How tools in thismoon are laid out, and how to organize a file. Backed by [Effective Go](https://go.dev/doc/effective_go), [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments), [Organizing a Go module](https://go.dev/doc/modules/layout), and the [Google Go Style Guide](https://google.github.io/styleguide/go/best-practices).
 
 ## Module per tool, `cmd` + `internal`
 
-Each tool is its own module: `module github.com/mad01/dotfiles/<tool>`. The entrypoint is a thin `cmd/<tool>/main.go` that delegates to `internal/cli`. Everything else lives under `internal/` so there is no exported library surface to keep stable.
+A tool in its own repo is its own module: `module github.com/<owner>/<tool>`. The entrypoint is a thin `cmd/<tool>/main.go` that delegates to `internal/cli`. Everything else lives under `internal/` so there is no exported library surface to keep stable.
 
 ```
 worklog/

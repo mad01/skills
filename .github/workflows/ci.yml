@@ -1,0 +1,108 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# A new push to a PR cancels that PR's older run. Pushes to main key on the
+# commit, so every main commit keeps its run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+# Each check is a script under .github/scripts/, so it runs the same way on a
+# laptop. The runner has no claude CLI: `claude plugin validate` stays a local
+# check (CLAUDE.md, Checks).
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Manifests parse and list every skill and mod
+        run: bash .github/scripts/manifests.sh
+
+  mods:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The tests import lib/*.ts straight into node, which strips the types
+      # without a build step from 23.6 on.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # The built-in guard mod, when seated, forwards these events past the
+      # user tier, so a mod's hook on one never runs (mods/CLAUDE.md, Rules).
+      - name: No mod hooks an event the built-in guard skips
+        run: node .github/scripts/mods-skipped-events.mjs
+
+      - name: Test
+        run: node --test mods/*/test/*.test.mjs
+
+  recipes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Recipes parse and their source folders exist
+        run: python3 .github/scripts/recipes.py
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: llms.txt is complete and record pointers resolve
+        run: node .github/scripts/docs.mjs
+
+  versions:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # The full history, so the script finds where the PR left main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: A changed mod has a new version
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: bash .github/scripts/mod-versions.sh "$BASE"
+
+  # The one check to require before a merge. Every job must succeed. Only
+  # versions may be skipped, and only outside a pull request.
+  ci-ok:
+    needs:
+      - manifests
+      - mods
+      - recipes
+      - docs
+      - versions
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every needed job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          bad=$(echo "$NEEDS" | jq -r --arg event "$EVENT" '[to_entries[]
+            | select(.value.result != "success")
+            | select((.key == "versions" and .value.result == "skipped" and $event != "pull_request") | not)
+            | .key] | join(", ")')
+          if [ -n "$bad" ]; then
+            echo "::error::did not succeed: $bad"
+            exit 1
+          fi

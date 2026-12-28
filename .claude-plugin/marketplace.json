@@ -1,19 +1,15 @@
 {
-  "name": "thismoon",
-  "description": "Claude Code mods from the thismoon platform repo: status lines and hooks that sit beside the *.this services and skills.",
+  "name": "skills",
+  "description": "Agent skills and Claude Code mods from mad01/skills. Each skill and each mod installs on its own.",
   "owner": {
-    "name": "mad01"
+    "name": "mad01",
+    "url": "https://github.com/mad01"
   },
   "plugins": [
     {
       "name": "session-band",
       "source": "./mods/session-band",
       "description": "A status line under the prompt counting belt denials this session, shown from the first deny on."
-    },
-    {
-      "name": "humanizer-gate",
-      "source": "./mods/humanizer-gate",
-      "description": "Runs humanizer detection on prose as it leaves the session: a status line on markdown writes, a hold dialog on PR bodies and commit messages with error-level findings."
     },
     {
       "name": "panel-policy",
@@ -34,6 +30,46 @@
       "name": "ask-box",
       "source": "./mods/ask-box",
       "description": "Draws a reply's ask fenced block as a purple box, so a go-ahead word or an open question stands out from the rest of the reply."
+    },
+    {
+      "name": "decision-records",
+      "source": "./skills",
+      "skills": [
+        "./decision-records"
+      ],
+      "description": "Records a design decision once in docs/adr/ and points at it from the code, with a check for dead pointers."
+    },
+    {
+      "name": "golang-pro",
+      "source": "./skills",
+      "skills": [
+        "./golang-pro"
+      ],
+      "description": "Go concurrency, channels, generics, pprof profiling and gRPC. Vendored from jeffallan/claude-skills (MIT)."
+    },
+    {
+      "name": "golang-style",
+      "source": "./skills",
+      "skills": [
+        "./golang-style"
+      ],
+      "description": "Writes and reviews well-structured, idiomatic Go: naming, package layout, error handling, and HTTP, CLI and store patterns."
+    },
+    {
+      "name": "handoff",
+      "source": "./skills",
+      "skills": [
+        "./handoff"
+      ],
+      "description": "Writes a handoff document so the next agent session can continue the work from a cold start."
+    },
+    {
+      "name": "loom",
+      "source": "./skills",
+      "skills": [
+        "./loom"
+      ],
+      "description": "Coordinates parallel agent sessions on one repo with git worktrees, with one weaver session that lands the branches in order."
     }
   ]
 }

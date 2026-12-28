@@ -1,6 +1,6 @@
 # Format & lint toolchain
 
-The house format and lint stack. Backed by [Effective Go](https://go.dev/doc/effective_go) and [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) for the in-source rules, and the repo's own `Makefile`s for the toolchain.
+The house format and lint stack. Backed by [Effective Go](https://go.dev/doc/effective_go) and [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) for the in-source rules, and thismoon's own `Makefile`s for the toolchain.
 
 ## Format: goimports + golines + gofumpt
 
@@ -24,7 +24,7 @@ go install github.com/segmentio/golines@latest
 go install mvdan.cc/gofumpt@latest
 ```
 
-There is no hard line-length rule in Go itself; `golines -m 100` is this repo's chosen soft limit. Break long expressions by meaning, not by column count.
+There is no hard line-length rule in Go itself; `golines -m 100` is thismoon's chosen soft limit. Break long expressions by meaning, not by column count.
 
 ### golines rewrites backslashes inside raw-string struct tags
 
@@ -41,7 +41,7 @@ lint:
 	@golangci-lint run ./...
 ```
 
-The `app-operator` repo carries a representative `.golangci.yml`, a good starting linter set for a new Go project here:
+A representative `.golangci.yml`, a good starting linter set for a new Go project:
 
 ```yaml
 linters:
@@ -86,13 +86,13 @@ linters:
         - os.RemoveAll
 ```
 
-This is golangci-lint **v2** schema (`version: "2"` + `linters.settings.errcheck`). A v1 `linters-settings:` config fails under v2 with a JSON parse error. In this monorepo the dotfiles tools share one `.golangci.yml` at the repo root (golangci-lint searches upward from each tool's subdir); standalone repos each carry their own.
+This is golangci-lint **v2** schema (`version: "2"` + `linters.settings.errcheck`). A v1 `linters-settings:` config fails under v2 with a JSON parse error. In thismoon the tools share one `.golangci.yml` at the repo root (golangci-lint searches upward from each tool's subdir); standalone repos each carry their own.
 
 This keeps the bare call form readable and reserves `_ =` for genuine one-offs. Excluding `(*os.File).Close` means a failed flush-on-close on a *writable* file won't be caught, acceptable for these CLI tools. If a tool writes data it must not lose, check that specific `Close` explicitly instead.
 
 ## Gap to fix: no `-race` in the test targets
 
-Every component Makefile has `fmt` and `lint` targets beside `test`, and the rule is to run `make fmt-changed` at the repo root and `make lint` in each touched component before pushing. A component's own `make fmt` rewraps files the change never touched, since components are not golines-clean on main. What none of them has is `-race`: `make test` runs the plain suite. When touching a component with goroutines, run `go test -race ./...` in it before calling the change safe. Don't claim a tool is lint-clean unless you ran its lint target.
+Every component Makefile in thismoon has `fmt` and `lint` targets beside `test`, and the rule is to run `make fmt-changed` at the repo root and `make lint` in each touched component before pushing. A component's own `make fmt` rewraps files the change never touched, since components are not golines-clean on main. What none of them has is `-race`: `make test` runs the plain suite. When touching a component with goroutines, run `go test -race ./...` in it before calling the change safe. Don't claim a tool is lint-clean unless you ran its lint target.
 
 ## In-source formatting rules
 

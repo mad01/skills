@@ -4,7 +4,7 @@
 **Status:** Accepted
 
 **Scope:** `skills/loom` (replaces `skills/commit-pipeline`). Decided in
-PR #51.
+thismoon PR #51.
 
 ## Context
 

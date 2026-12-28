@@ -5,8 +5,8 @@ and persisting session learnings) from the repo-root `skills/handoff/` dir.
 Skill-only: there is no companion binary, package, or service.
 
 This recipe is consumed remotely: a machine's ralph config declares a
-`[[recipe_sources]]` stanza pointing at this repo (source name `thismoon`), and
-ralph merges the recipe with the identity `thismoon/handoff`.
+`[[recipe_sources]]` stanza pointing at this repo (source name `skills`), and
+ralph merges the recipe with the identity `skills/handoff`.
 
 ## What this recipe does
 

@@ -15,8 +15,8 @@ constraints, done criteria and worker example), so after a refresh, reapply them
 directory's git history.
 
 This recipe is consumed remotely: a machine's ralph config declares a
-`[[recipe_sources]]` stanza pointing at this repo (source name `thismoon`), and
-ralph merges the recipe with the identity `thismoon/golang-pro`.
+`[[recipe_sources]]` stanza pointing at this repo (source name `skills`), and
+ralph merges the recipe with the identity `skills/golang-pro`.
 
 ## What this recipe does
 
