@@ -1,6 +1,6 @@
 # skills
 
-> Agent skills and Claude Code mods, each installable on its own as a Claude Code plugin. A skill is a folder with a SKILL.md that Claude Code and Codex load on demand. A mod is a small in-process plugin that draws status lines and tables or guards a tool call.
+> Agent skills and Claude Code mods, each installable on its own as a plugin: skills in Claude Code and Codex, mods in Claude Code only. A skill is a folder with a SKILL.md that Claude Code and Codex load on demand. A mod is a small in-process plugin that draws status lines and tables or guards a tool call.
 
 One repo, `github.com/mad01/skills`, under the MIT license. The plugin marketplace is named `skills`. There are no releases: main is the current version.
 

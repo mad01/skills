@@ -1,6 +1,6 @@
 # skills
 
-Agent skills and Claude Code mods. Each one installs on its own as a Claude Code plugin, and the skills also work as plain skill folders in Claude Code and Codex.
+Agent skills and Claude Code mods. Each one installs on its own as a plugin: the skills in Claude Code and Codex, the mods in Claude Code only. The skills also work as plain skill folders in both.
 
 ## Skills
 
@@ -40,6 +40,17 @@ This works for skills and mods. Add the marketplace once, then install what you 
 /plugin install status-table@skills
 ```
 
+### As Codex plugins
+
+This works for skills only. Codex reads the same marketplace, so add it once, then install what you want by name:
+
+```bash
+codex plugin marketplace add mad01/skills
+codex plugin add golang-style@skills
+```
+
+Codex lists the mods too, but they are built for Claude Code. Don't install them in Codex.
+
 ### As plain skills
 
 This works for skills only. Clone the repo and link a skill folder into the directory your agent reads:
@@ -71,7 +82,7 @@ update = true
 enable = false
 ```
 
-The recipes link skills only. Mods still come from the plugin marketplace.
+The recipes link skills only. Mods still come from the plugin marketplace in Claude Code.
 
 ## Contributing
 
