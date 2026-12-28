@@ -36,7 +36,7 @@ jobs:
       # without a build step from 23.6 on.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
 
       # The built-in guard mod, when seated, forwards these events past the
       # user tier, so a mod's hook on one never runs (mods/CLAUDE.md, Rules).
@@ -61,7 +61,7 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
 
       - name: llms.txt is complete and record pointers resolve
         run: node .github/scripts/docs.mjs
