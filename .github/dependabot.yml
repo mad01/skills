@@ -1,14 +1,22 @@
-# Security updates only. Dependabot security updates, a repository setting,
-# open a pull request when an advisory hits a dependency listed here. The zero
-# open-pull-requests-limit turns weekly version updates off, so nothing else
-# arrives. The repo has no package.json, so npm is not listed.
+# Weekly version updates in one grouped pull request. Dependabot waits 3 days
+# by default before it proposes a new release, so a bad one can be pulled
+# first. No cooldown key is set on purpose: the default is the wait we want.
+# Security updates, a repository setting, skip the schedule, the wait and the
+# group: they open when an advisory hits a dependency listed here.
 version: 2
 updates:
+  # "/" covers .github/workflows. The repo has no other dependency manifest.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+      day: monday
+      time: "06:00" # UTC
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+    assignees: [mad01]
     commit-message:
       prefix: ci
       include: scope
