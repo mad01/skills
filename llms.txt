@@ -1,0 +1,33 @@
+# skills
+
+> Agent skills and Claude Code mods, each installable on its own as a Claude Code plugin. A skill is a folder with a SKILL.md that Claude Code and Codex load on demand. A mod is a small in-process plugin that draws status lines and tables or guards a tool call.
+
+One repo, `github.com/mad01/skills`, under the MIT license. The plugin marketplace is named `skills`. There are no releases: main is the current version.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/mad01/skills/main/README.md): what is here and the ways to install it
+- [CLAUDE.md](https://raw.githubusercontent.com/mad01/skills/main/CLAUDE.md): the layout, how to add a skill or a mod, and the checks to run
+- [Mods](https://raw.githubusercontent.com/mad01/skills/main/mods/CLAUDE.md): the rules a mod follows, its file layout and the dev loop
+
+## Skills
+
+- [decision-records](https://raw.githubusercontent.com/mad01/skills/main/skills/decision-records/SKILL.md): one record per design decision in docs/adr/, pointed at from code
+- [golang-pro](https://raw.githubusercontent.com/mad01/skills/main/skills/golang-pro/SKILL.md): Go concurrency, generics, profiling, and gRPC
+- [golang-style](https://raw.githubusercontent.com/mad01/skills/main/skills/golang-style/SKILL.md): writing and reviewing idiomatic Go
+- [handoff](https://raw.githubusercontent.com/mad01/skills/main/skills/handoff/SKILL.md): a cold-start document for the next session
+- [loom](https://raw.githubusercontent.com/mad01/skills/main/skills/loom/SKILL.md): parallel agent sessions on one repo with git worktrees
+
+## Mods
+
+- [ask-box](https://raw.githubusercontent.com/mad01/skills/main/mods/ask-box/README.md): draws a reply's ask block as a box, so a go-ahead word or an open question stands out
+- [loom-pane](https://raw.githubusercontent.com/mad01/skills/main/mods/loom-pane/README.md): a status line naming the session's loom role, plus guards that keep an owner inside its own worktree
+- [panel-policy](https://raw.githubusercontent.com/mad01/skills/main/mods/panel-policy/README.md): runs review and verifier subagents on the review model and counts the agents a turn spawns
+- [session-band](https://raw.githubusercontent.com/mad01/skills/main/mods/session-band/README.md): a status line under the prompt that counts belt denials this session
+- [status-table](https://raw.githubusercontent.com/mad01/skills/main/mods/status-table/README.md): draws a reply's status block as a table with a mark and a color per row
+
+## Decision records
+
+- [ADR-0014](https://raw.githubusercontent.com/mad01/skills/main/docs/adr/0014-loom-skill-only-worktree-coordination.md): loom is a skill only, and git is its state store
+- [ADR-0021](https://raw.githubusercontent.com/mad01/skills/main/docs/adr/0021-mods-additive-claude-ui-layer.md): mods add to the interface, and nothing may require one
+- [ADR-0023](https://raw.githubusercontent.com/mad01/skills/main/docs/adr/0023-mods-pi-face.md): a mod may carry a second face for the pi coding agent

@@ -7,8 +7,8 @@ branches and lands them on the default branch in order. Skill-only: there is
 no companion binary, package, or service — git itself is the state store.
 
 This recipe is consumed remotely: a machine's ralph config declares a
-`[[recipe_sources]]` stanza pointing at this repo (source name `thismoon`),
-and ralph merges the recipe with the identity `thismoon/loom`.
+`[[recipe_sources]]` stanza pointing at this repo (source name `skills`),
+and ralph merges the recipe with the identity `skills/loom`.
 
 loom replaces the commit-pipeline recipe (the shared-checkout commit queue
 under `~/.commits/`). The item keys are new, so a machine that had

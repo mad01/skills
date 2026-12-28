@@ -1,7 +1,7 @@
 # ADR-0021: mods are an additive, Claude-only interface layer
 
 **Date:** 2026-10-05
-**Status:** Accepted; the Claude-only clause is superseded by ADR-0023
+**Status:** Accepted, amended 2026-12-28; the Claude-only clause is superseded by ADR-0023
 
 **Scope:** `mods/`, the root `.claude-plugin/marketplace.json`, and how
 consuming machines load them.
@@ -27,7 +27,7 @@ guard. A mod that probes a localhost service does so under a short budget and
 stays silent when the service is down. Mods are not components: they have no
 Makefile, no release-please entry, and no tag line of their own.
 `plugin.json` carries the version and a merge to main is the deploy. Loading
-is machine-private, as ADR-0006 already
+is machine-private, as thismoon ADR-0006 already
 says of recipes: the consuming repo registers the marketplace from the ralph
 sources cache and enables mods through `enabledPlugins`. All four planned
 mods are listed from the start, three of them as valid stubs, so a later
@@ -54,3 +54,11 @@ builder adds a mod without editing the marketplace file.
   `.claude-plugin/types/` beside a loaded mod is the authority; a release
   that renames an event breaks the band silently until someone runs it with
   `--debug`.
+
+## Amendment (2026-12-28)
+
+The mods and the general skills moved out of thismoon into this repo,
+`mad01/skills`. The root marketplace is now named `skills` and lists each
+skill beside the mods, so a mod's install name is `<name>@skills`. The
+humanizer-gate mod moved to the humanizer repo. A mod still has no release and
+no tag. The rest of the decision stands.

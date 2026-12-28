@@ -5,8 +5,8 @@ Ships the golang-style agent skill (the Go style guide: `SKILL.md` plus its
 there is no companion binary, package, or service.
 
 This recipe is consumed remotely: a machine's ralph config declares a
-`[[recipe_sources]]` stanza pointing at this repo (source name `thismoon`), and
-ralph merges the recipe with the identity `thismoon/golang-style`.
+`[[recipe_sources]]` stanza pointing at this repo (source name `skills`), and
+ralph merges the recipe with the identity `skills/golang-style`.
 
 ## What this recipe does
 
