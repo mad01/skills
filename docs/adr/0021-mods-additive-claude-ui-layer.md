@@ -1,7 +1,7 @@
 # ADR-0021: mods are an additive, Claude-only interface layer
 
 **Date:** 2026-10-05
-**Status:** Accepted, amended 2026-12-28; the Claude-only clause is superseded by ADR-0023
+**Status:** Accepted, amended 2026-12-28
 
 **Scope:** `mods/`, the root `.claude-plugin/marketplace.json`, and how
 consuming machines load them.
@@ -62,3 +62,6 @@ The mods and the general skills moved out of thismoon into this repo,
 skill beside the mods, so a mod's install name is `<name>@skills`. The
 humanizer-gate mod moved to the humanizer repo. A mod still has no release and
 no tag. The rest of the decision stands.
+
+ADR-0023, which let a mod carry a second face for the pi coding agent, is
+retired, and the pi faces are removed. The Claude-only clause stands again.

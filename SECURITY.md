@@ -2,7 +2,7 @@
 
 This repo holds instructions and code that a coding agent runs with your
 permissions. A skill is text the agent follows. A mod is TypeScript that runs
-inside Claude Code or pi. A skill or mod that makes the agent read, change,
+inside Claude Code. A skill or mod that makes the agent read, change,
 run, or send more than its own docs say counts as a security issue.
 
 ## Reporting a vulnerability

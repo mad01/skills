@@ -19,7 +19,7 @@ err() {
   fail=1
 }
 
-for f in "$market" mods/package.json mods/*/.claude-plugin/plugin.json mods/*/hooks/hooks.json; do
+for f in "$market" mods/*/.claude-plugin/plugin.json mods/*/hooks/hooks.json; do
   jq -e . "$f" > /dev/null || err "$f" "$f is missing or is not valid JSON"
 done
 [ "$fail" -eq 0 ] || exit 1

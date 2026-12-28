@@ -14,17 +14,13 @@ A `tool.call` observer. belt runs as a settings `PreToolUse` hook beneath every 
 
 The mod does not hook `classic.PreToolUse`: when the built-in guard mod is seated, it forwards every `classic.*` event past the user tier, and the hook is skipped. The count is per session. It lives in `$.state`, so it survives a hot reload and a compaction; `/clear` puts it back to zero and the line goes with it on the next tool call.
 
-## pi face
-
-`pi/index.ts` keeps the same count in the pi coding agent. pi has no hook chain to read a decision from, so the permission gate in the [belt](https://github.com/mad01/belt) pi package announces each belt denial on the extension bus as `belt:deny`. The face counts those, keeps the count in the session (`pi.appendEntry`, restored from the active branch), and pins `belt denies N` with `ctx.ui.setStatus`. Silent without a UI.
-
 ## Dev loop
 
 ```bash
 claude --plugin-dir mods/session-band        # from the repo root; a save hot-reloads
 claude --debug --plugin-dir mods/session-band  # every pin lands in the debug log as `$.ui.status (session-band): <text>`
 claude plugin validate mods/session-band     # what the engine would refuse
-node --test mods/session-band/test/*.test.mjs  # lib and the pi face
+node --test mods/session-band/test/*.test.mjs  # lib
 claude plugin test mods/session-band         # the count against the engine's test kit
 npx -p typescript tsc -p mods/session-band   # after one load wrote .claude-plugin/types/
 ```

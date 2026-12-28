@@ -1,5 +1,5 @@
 // Pure helpers behind the session-band mod: no `$`, no I/O, so `node --test`
-// covers them without the engine. register.tsx and the pi face import them.
+// covers them without the engine. register.tsx imports them.
 
 // Every belt denial reason carries `belt[<guard>]: `, possibly behind the
 // engine's own prefix on the same line.
