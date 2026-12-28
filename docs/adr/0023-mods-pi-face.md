@@ -1,7 +1,7 @@
 # ADR-0023: a mod may carry a pi face loaded from the same directory
 
 **Date:** 2026-10-09
-**Status:** Accepted
+**Status:** Retired 2026-12-28. The pi faces and `mods/package.json` were removed, and mods are Claude-only again, as ADR-0021 says.
 
 **Scope:** `mods/`, `mods/package.json`, and how the pi coding agent loads
 mods. Amends the Claude-only clause of ADR-0021.

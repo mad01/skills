@@ -30,4 +30,3 @@ One repo, `github.com/mad01/skills`, under the MIT license. The plugin marketpla
 
 - [ADR-0014](https://raw.githubusercontent.com/mad01/skills/main/docs/adr/0014-loom-skill-only-worktree-coordination.md): loom is a skill only, and git is its state store
 - [ADR-0021](https://raw.githubusercontent.com/mad01/skills/main/docs/adr/0021-mods-additive-claude-ui-layer.md): mods add to the interface, and nothing may require one
-- [ADR-0023](https://raw.githubusercontent.com/mad01/skills/main/docs/adr/0023-mods-pi-face.md): a mod may carry a second face for the pi coding agent

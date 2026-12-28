@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails when the commits since <base> change a mod's hooks/, lib/, pi/ or
+# Fails when the commits since <base> change a mod's hooks/, lib/ or
 # types/ and leave the version in its plugin.json as it was. That version is
 # the only one a mod has. A new or a removed mod passes.
 #
@@ -18,7 +18,7 @@ version_at() {
 }
 
 changed=$(git diff --name-only --no-renames "$base" HEAD -- \
-  ':(glob)mods/*/hooks/**' ':(glob)mods/*/lib/**' ':(glob)mods/*/pi/**' ':(glob)mods/*/types/**')
+  ':(glob)mods/*/hooks/**' ':(glob)mods/*/lib/**' ':(glob)mods/*/types/**')
 
 fail=0
 for mod in $(echo "$changed" | cut -d/ -f2 | sort -u); do

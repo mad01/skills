@@ -73,14 +73,6 @@ enable = false
 
 The recipes link skills only. Mods still come from the plugin marketplace.
 
-### Mods in pi
-
-The [pi](https://pi.dev) coding agent loads mods through [mods/package.json](mods/package.json), which picks up every mod that has a `pi/index.ts`. Today that is session-band. From a clone:
-
-```bash
-pi install ./skills/mods
-```
-
 ## Contributing
 
 [CLAUDE.md](CLAUDE.md) has the layout, the rules for adding a skill or a mod, and the checks. Report a security issue as [SECURITY.md](SECURITY.md) describes.

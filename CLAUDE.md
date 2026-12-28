@@ -7,7 +7,6 @@ Agent skills and Claude Code mods. Each one is a plugin in the marketplace `skil
 ```
 skills/<name>/      one agent skill: SKILL.md, and any files it links
 mods/<name>/        one Claude Code mod, a complete plugin; read mods/CLAUDE.md first
-mods/package.json   the pi package that loads every mods/*/pi/index.ts
 recipes/<skill>/    the ralph recipe that links the skill on a machine
 .claude-plugin/     marketplace.json, one entry per skill and per mod
 docs/adr/           decision records
@@ -21,7 +20,7 @@ The paths are the ones the files had in [thismoon](https://github.com/mad01/this
 
 There are no releases and no tags, and nothing reads one. A merge to main is the deploy.
 
-- A mod's version lives in its `plugin.json`. Raise it in every pull request that changes the mod's `hooks/`, `lib/`, `pi/` or `types/`.
+- A mod's version lives in its `plugin.json`. Raise it in every pull request that changes the mod's `hooks/`, `lib/` or `types/`.
 - A skill has no version in the marketplace. Don't add one.
 
 ## Add a skill
@@ -40,7 +39,7 @@ A skill works without any mod. It names no private path, host or tool.
 
 ## Add a mod
 
-1. Read `mods/CLAUDE.md`, docs/adr/0021 and docs/adr/0023.
+1. Read `mods/CLAUDE.md` and docs/adr/0021.
 2. Build the plugin in `mods/<name>/`, with a README and tests.
 3. Add the marketplace entry with `"source": "./mods/<name>"`.
 4. Add a line to `llms.txt` and a row to the table in `README.md`.

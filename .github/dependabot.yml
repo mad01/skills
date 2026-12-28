@@ -1,7 +1,7 @@
 # Security updates only. Dependabot security updates, a repository setting,
 # open a pull request when an advisory hits a dependency listed here. The zero
 # open-pull-requests-limit turns weekly version updates off, so nothing else
-# arrives. mods/package.json has no dependencies, so npm is not listed.
+# arrives. The repo has no package.json, so npm is not listed.
 version: 2
 updates:
   - package-ecosystem: github-actions
