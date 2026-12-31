@@ -344,6 +344,29 @@ describe('analyzeBash', () => {
     assert.deepEqual(found.writes, [`${ROOT}/with space`])
   })
 
+  test('a fast-forward pull is kept apart from the writes', () => {
+    const found = analyzeBash(`git -C ${CANONICAL} pull --ff-only && git -C ${OTHER} pull -q --ff-only origin main`, env)
+    assert.deepEqual(found.writes, [])
+    assert.deepEqual(found.fastForwardPulls, [CANONICAL, OTHER])
+  })
+
+  test('a pull that can rebase, merge or stash is a write', () => {
+    for (const flags of ['', '--rebase', '--ff-only --rebase', '--ff-only --autostash', '--ff-only --no-ff', '--ff-only -r']) {
+      const found = analyzeBash(`git -C ${CANONICAL} pull ${flags}`, env)
+      assert.deepEqual(found.writes, [CANONICAL], flags)
+      assert.deepEqual(found.fastForwardPulls, [], flags)
+    }
+  })
+
+  test('the owner guard lets a fast-forward pull through in the canonical checkout only', () => {
+    const canonical = analyzeBash(`git -C ${CANONICAL} pull --ff-only`, env)
+    assert.equal(ownerDenyReason(canonical, layout, []), null)
+    const other = analyzeBash(`git -C ${OTHER} pull --ff-only`, env)
+    assert.match(ownerDenyReason(other, layout, []) ?? '', /fix-band belongs to another worktree/)
+    const rebase = analyzeBash(`git -C ${CANONICAL} pull --rebase`, env)
+    assert.match(ownerDenyReason(rebase, layout, []) ?? '', /belongs to the canonical checkout/)
+  })
+
   test('a push is kept apart from the writes', () => {
     const found = analyzeBash(`git -C ${OTHER} commit -m x && git -C ${OTHER} push -u origin feat/x && git stash push`, env)
     assert.deepEqual(found.writes, [OTHER, OWN])

@@ -280,7 +280,7 @@ test('status off: nothing is pinned or probed, and claims and guards stay', { op
   expect(world.fetches).toBe(0)
 })
 
-const CLAIM_AND_PULL = `git -C ${CANONICAL} pull --ff-only && git -C ${CANONICAL} worktree add ~/.worktrees/thismoon/feat-new -b feat/new`
+const CLAIM_AND_PULL = `git -C ${CANONICAL} pull --rebase && git -C ${CANONICAL} worktree add ~/.worktrees/thismoon/feat-new -b feat/new`
 
 test('a claim denied beneath the mod records no ownership', async ($, on) => {
   const world = seat(on, { deniesBash: command => command.includes(' pull ') }, CANONICAL)
@@ -289,6 +289,15 @@ test('a claim denied beneath the mod records no ownership', async ($, on) => {
   const write = await $.tool.call({ tool: 'Write', file_path: `${CANONICAL}/README.md`, content: 'x' })
   expect(refusalOf(write)).toBeUndefined()
   expect(world.statuses.some(text => text?.startsWith('owner') === true)).toBe(false)
+})
+
+test('an owner fast-forwards the canonical checkout, and no other worktree', async ($, on) => {
+  seat(on)
+  await $.session.start(start())
+  const canonical = await $.tool.call({ tool: 'Bash', command: `git -C ${CANONICAL} pull --ff-only` })
+  expect(refusalOf(canonical)).toBeUndefined()
+  const other = await $.tool.call({ tool: 'Bash', command: 'git -C /home/u/.worktrees/thismoon/fix-band pull --ff-only' })
+  expect(refusalOf(other)).toMatch(/belongs to another worktree/)
 })
 
 test('a claim-plus-pull the owner guard denies leaves the ownership where it was', async ($, on) => {
