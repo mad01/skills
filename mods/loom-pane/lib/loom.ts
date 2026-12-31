@@ -71,6 +71,10 @@ const MUTATING_GIT_VERBS = new Set([
   'am',
 ])
 
+// The flags a `git pull --ff-only` may carry and still only fast-forward:
+// none of them rebases, merges, squashes or stashes.
+const FAST_FORWARD_PULL_FLAGS = new Set(['--ff-only', '-q', '--quiet', '-v', '--verbose', '-p', '--prune', '--tags', '--no-tags'])
+
 // The verbs whose path operands name what they change; the others take
 // messages, refs and patch files, whose spelling says nothing about writes.
 const OPERAND_VERBS = new Set(['add', 'rm', 'mv', 'checkout', 'restore', 'clean'])
@@ -267,16 +271,22 @@ export function denyReason(path: string, cls: 'canonical' | 'other'): string {
 /**
  * Why the owner guard refuses a command, or null when it passes: a write in
  * the canonical checkout or another worktree, or a push from one, unless
- * this session created that worktree (`created`).
+ * this session created that worktree (`created`). A fast-forward pull passes
+ * in the canonical checkout, which an owner brings up to date after a merge,
+ * and is refused in another worktree, where it would move files under the
+ * session that works there.
  */
 export function ownerDenyReason(
-  analysis: Pick<BashAnalysis, 'writes' | 'pushes'>,
+  analysis: Pick<BashAnalysis, 'writes' | 'pushes' | 'fastForwardPulls'>,
   layout: Layout,
   created: readonly string[],
 ): string | null {
   for (const path of analysis.writes) {
     const cls = classifyPath(path, layout)
     if (cls === 'canonical' || cls === 'other') return denyReason(path, cls)
+  }
+  for (const path of analysis.fastForwardPulls) {
+    if (classifyPath(path, layout) === 'other') return denyReason(path, 'other')
   }
   for (const path of analysis.pushes) {
     const cls = classifyPush(path, layout, created)
@@ -677,6 +687,12 @@ function isMutating(call: GitCall): boolean {
   return MUTATING_GIT_VERBS.has(call.verb)
 }
 
+/** True for a `git pull --ff-only` whose every flag keeps it a fast-forward. */
+function isFastForwardPull(call: GitCall): boolean {
+  if (call.verb !== 'pull' || !call.args.includes('--ff-only')) return false
+  return call.args.every(arg => !arg.startsWith('-') || FAST_FORWARD_PULL_FLAGS.has(arg))
+}
+
 export type Removal =
   | { kind: 'branch'; name: string; location: string }
   | { kind: 'worktree'; path: string; isForce: boolean }
@@ -710,6 +726,8 @@ export type BashAnalysis = {
   writes: string[]
   /** Where a `git push` acts: kept apart from `writes`, since a push from a worktree the session created passes. */
   pushes: string[]
+  /** Where a `git pull --ff-only` acts: kept apart from `writes`, since it passes in the canonical checkout. */
+  fastForwardPulls: string[]
   /** The branches and worktrees the command force-deletes or removes. */
   removals: Removal[]
   /** Where the command goes: every `cd` target and `git worktree add` path, resolved. */
@@ -725,10 +743,10 @@ export type BashAnalysis = {
  * cannot follow makes the whole reading uncertain rather than a guess.
  */
 export function analyzeBash(command: string, env: { cwd: string; home: string | null }): BashAnalysis {
-  const uncertain: BashAnalysis = { isUncertain: true, writes: [], pushes: [], removals: [], claims: [], creates: [] }
+  const uncertain: BashAnalysis = { isUncertain: true, writes: [], pushes: [], fastForwardPulls: [], removals: [], claims: [], creates: [] }
   const { tokens, isUncertain } = tokenizeShell(command)
   if (isUncertain) return uncertain
-  const analysis: BashAnalysis = { isUncertain: false, writes: [], pushes: [], removals: [], claims: [], creates: [] }
+  const analysis: BashAnalysis = { isUncertain: false, writes: [], pushes: [], fastForwardPulls: [], removals: [], claims: [], creates: [] }
   let cwd = normalizePath(env.cwd)
   const outer: string[] = []
   for (const segment of segmentsOf(tokens)) {
@@ -765,6 +783,7 @@ export function analyzeBash(command: string, env: { cwd: string; home: string | 
     const call = parseGit(gitArgv, cwd, env.home)
     if (call === null) return uncertain
     if (call.verb === 'push') analysis.pushes.push(call.location)
+    else if (isFastForwardPull(call)) analysis.fastForwardPulls.push(call.location)
     else if (isMutating(call)) {
       analysis.writes.push(call.location)
       if (call.verb !== null && OPERAND_VERBS.has(call.verb)) {
