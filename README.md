@@ -1,5 +1,7 @@
 # skills
 
+![skills: agent skills and Claude Code mods. A pixel art octopus holds a book, a wrench, a star and a light bulb.](docs/banner.png)
+
 Agent skills and Claude Code mods. Each one installs on its own as a plugin: the skills in Claude Code and Codex, the mods in Claude Code only. The skills also work as plain skill folders in both.
 
 ## Skills
