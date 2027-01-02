@@ -92,7 +92,7 @@ test-full:
 	go test -count=1 ./...
 ```
 
-Run `test` while you work and before a commit. Run `test-full` in CI, before a release, and after an update of a tool the tests start (`git`, a compiler, a sandbox). `go clean -testcache` empties the cache by hand.
+Run `test` while you work, before a commit and in CI, where a saved build cache carries the results over. Run `test-full` before a release and after an update of a tool the tests start (`git`, a compiler, a sandbox). `go clean -testcache` empties the cache by hand.
 
 **A test that runs a built binary has to name its inputs.** A package that builds the tool with `go build` and starts it from the outside imports little of the tool's code. The go command then sees no change when that code changes, and shows a cached pass that never ran. An import of the tool's packages does not fix it: the linker drops what the test does not call, and the test binary stays the same. The fix is a stat of each file the binary is built from, made inside a test:
 
