@@ -31,7 +31,7 @@ Write Go the way the house codebase already writes it: stdlib-first, compact, ex
 - **Boundary parsing:** parse and validate CLI, HTTP, config, and persisted input at the boundary. Pass typed, trusted values into the core and keep each invariant in one place.
 - **Lifetimes:** pair acquired resources with cleanup, pass `context.Context` at real boundaries, and make every goroutine's exit condition visible.
 - **Format + lint:** `goimports` + `golines -m 100` + `gofumpt` base; `golangci-lint run ./...` is the house linter.
-- **Tests:** stdlib `testing` only (no testify). Derive expected behavior from the contract, not the implementation. Use table tests, `t.Helper()`, `t.TempDir()`, and an injected clock for hermeticity. Add `-race` for concurrent changes and fuzz parsers when their input risk warrants it.
+- **Tests:** stdlib `testing` only (no testify). Derive expected behavior from the contract, not the implementation. Use table tests, `t.Helper()`, `t.TempDir()`, and an injected clock for hermeticity. Add `-race` for concurrent changes and fuzz parsers when their input risk warrants it. Keep `-count=1` out of the everyday `test` target so unchanged packages come from the test cache, and make a test that runs a built binary name its inputs (`testing.md`).
 - **Docs:** every package has a doc comment that states its contract; every exported name has a doc comment starting with its name.
 
 ## Reference guide
@@ -47,7 +47,7 @@ Load the file that matches the task.
 | Error handling | `references/errors.md` | Wrapping, sentinels, errors.Is/As, custom types, layering |
 | Safety | `references/safety.md` | Nil/zero values, defer, copying, context, single-writer |
 | Language-level idioms | `references/language.md` | Panic/recover, init(), iota enums, embedding, type assertions, time values |
-| Testing | `references/testing.md` | Table tests, helpers, injected clocks, httptest |
+| Testing | `references/testing.md` | Table tests, helpers, injected clocks, httptest, the test cache and `make test` targets |
 | HTTP services | `references/http.md` | net/http ServeMux, JSON helpers, shutdown, middleware |
 | CLI (cobra) | `references/cli.md` | Root command, RunE builders, flags, build metadata |
 | Stores & persistence | `references/store.md` | File-backed stores, model/store split, ~ expansion |
@@ -94,6 +94,7 @@ Load the file that matches the task.
 - [ ] Boundary input is parsed once into typed values; invariants and mutable state have a clear owner.
 - [ ] Resource cleanup, context cancellation, and goroutine exit conditions are visible where applicable.
 - [ ] Tests derive expectations from the contract, reproduce fixed bugs, and are hermetic (`t.TempDir`, injected clock); `-race` and fuzzing are used when the risk calls for them.
+- [ ] The everyday `test` target has no `-count=1`; a test package that starts a built binary stats the files it is built from, and the three-step cache check in `testing.md` was run.
 - [ ] No panic on expected errors; no `init()` logic; type assertions use comma-ok; durations are `time.Duration`; serialized enums are strings.
 - [ ] Every package and exported name has a doc comment.
 - [ ] `golangci-lint run ./...` is clean; code is `gofumpt`+`golines -m 100` formatted.
